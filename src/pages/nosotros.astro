@@ -1,0 +1,16 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+---
+<Layout titulo="Nosotros · Tienda Austro">
+  <h1>Nosotros</h1>
+  <p>Tienda Austro nació en Cuenca con la idea de ofrecer ropa y accesorios de calidad a precios justos. Seleccionamos cada prenda pensando en el estilo de nuestra gente.</p>
+  <section class="grid">
+    <Beneficio icono="🌱" titulo="Calidad" texto="Materiales duraderos y cómodos." />
+    <Beneficio icono="🤝" titulo="Cercanía" texto="Atención personalizada por cada cliente." />
+    <Beneficio icono="🇪🇨" titulo="Orgullo local" texto="Hecho para el austro ecuatoriano." />
+  </section>
+</Layout>
+<style>
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.5rem; margin-top:2rem; }
+</style>

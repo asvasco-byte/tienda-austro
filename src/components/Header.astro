@@ -1,0 +1,19 @@
+---
+const links = [
+  { href: "/", texto: "Inicio" },
+  { href: "/nosotros", texto: "Nosotros" },
+];
+---
+<header>
+  <a class="logo" href="/">Tienda Austro</a>
+  <nav>
+    {links.map(l => <a href={l.href}>{l.texto}</a>)}
+  </nav>
+</header>
+<style>
+  header { display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem; background:#1f2a44; }
+  .logo { color:#fff; font-weight:700; font-size:1.3rem; text-decoration:none; }
+  nav { display:flex; gap:1.5rem; }
+  nav a { color:#e6e6e6; text-decoration:none; }
+  nav a:hover { color:#f5b942; }
+</style>

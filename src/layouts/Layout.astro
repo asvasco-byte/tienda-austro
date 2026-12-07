@@ -1,0 +1,23 @@
+---
+import Header from "../components/Header.astro";
+const { titulo = "Tienda Austro" } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+  </head>
+  <body>
+    <Header />
+    <main><slot /></main>
+    <footer>© 2026 Tienda Austro · Cuenca, Ecuador</footer>
+  </body>
+</html>
+<style is:global>
+  body { margin:0; font-family:system-ui,sans-serif; background:#f3efe8; color:#222; }
+  main { max-width:1100px; margin:0 auto; padding:2rem 1rem; }
+  footer { text-align:center; padding:1.5rem; color:#777; }
+  h1 { color:#1f2a44; }
+</style>

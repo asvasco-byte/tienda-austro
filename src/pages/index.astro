@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Tarjeta from "../components/Tarjeta.astro";
+import Beneficio from "../components/Beneficio.astro";
+import { productos } from "../data/productos.js";
+---
+<Layout titulo="Tienda Austro · Catálogo">
+  <h1>Catálogo</h1>
+  <section class="grid">
+    {productos.map(p => <Tarjeta producto={p} />)}
+  </section>
+  <h2>¿Por qué comprar con nosotros?</h2>
+  <section class="grid beneficios">
+    <Beneficio icono="🚚" titulo="Envío rápido" texto="Entregamos en toda la ciudad en 24 horas." />
+    <Beneficio icono="💳" titulo="Pago seguro" texto="Aceptamos tarjetas y transferencias." />
+    <Beneficio icono="🔄" titulo="Cambios fáciles" texto="Tienes 15 días para cambiar tu prenda." />
+  </section>
+</Layout>
+<style>
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.5rem; margin-bottom:2.5rem; }
+  h2 { color:#1f2a44; }
+</style>

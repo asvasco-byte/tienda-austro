@@ -1,0 +1,18 @@
+---
+const { producto } = Astro.props;
+---
+<article>
+  <img src={producto.imagen} alt={producto.nombre} loading="lazy" />
+  <span class="cat">{producto.categoria}</span>
+  <h3>{producto.nombre}</h3>
+  <p>{producto.descripcion}</p>
+  <strong>${producto.precio.toFixed(2)}</strong>
+</article>
+<style>
+  article { background:#fff; border-radius:12px; padding:1rem; box-shadow:0 2px 8px #0002; display:flex; flex-direction:column; gap:.4rem; }
+  img { width:100%; aspect-ratio:1; object-fit:contain; background:#faf8f4; border-radius:8px; }
+  .cat { font-size:.75rem; color:#888; text-transform:uppercase; }
+  h3 { margin:0; }
+  p { margin:0; color:#555; font-size:.9rem; flex:1; }
+  strong { color:#1f2a44; font-size:1.2rem; }
+</style>
