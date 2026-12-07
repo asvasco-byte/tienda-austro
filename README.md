@@ -10,7 +10,7 @@ Tienda en línea hecha con [Astro](https://astro.build): catálogo de productos,
 
 ## Enlace publicado
 
-https://TU-PROYECTO.vercel.app  <!-- reemplaza con tu enlace de Vercel -->
+https://tienda-austro.vercel.app
 
 ## Comandos
 
