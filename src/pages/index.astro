@@ -3,20 +3,73 @@ import Layout from "../layouts/Layout.astro";
 import Tarjeta from "../components/Tarjeta.astro";
 import Beneficio from "../components/Beneficio.astro";
 import { productos } from "../data/productos.js";
+const categorias = [...new Set(productos.map(p => p.categoria))];
 ---
 <Layout titulo="Tienda Austro · Catálogo">
-  <h1>Catálogo</h1>
-  <section class="grid">
+  <section class="hero" id="catalogo">
+    <h1>CATÁLOGO</h1>
+    <h2>Envíos a todo Ecuador en 24-48 horas 📦</h2>
+    <p>Haz <strong>CLIC</strong> en el carrito de las prendas que más te gusten</p>
+  </section>
+
+  <div class="barra">
+    <label>FILTRAR POR
+      <select id="filtro">
+        <option value="">Todos los productos</option>
+        {categorias.map(c => <option value={c}>{c}</option>)}
+      </select>
+    </label>
+    <label>ORDENAR POR
+      <select id="orden">
+        <option value="">Características</option>
+        <option value="asc">Precio: menor a mayor</option>
+        <option value="desc">Precio: mayor a menor</option>
+      </select>
+    </label>
+    <span class="contador"><em id="cuenta">{productos.length}</em> <em>artículos</em></span>
+  </div>
+
+  <section class="grid" id="grid">
     {productos.map(p => <Tarjeta producto={p} />)}
   </section>
-  <h2>¿Por qué comprar con nosotros?</h2>
-  <section class="grid beneficios">
+
+  <h2 class="titulo-sec">¿Por qué comprar con nosotros?</h2>
+  <section class="beneficios">
     <Beneficio icono="🚚" titulo="Envío rápido" texto="Entregamos en toda la ciudad en 24 horas." />
     <Beneficio icono="💳" titulo="Pago seguro" texto="Aceptamos tarjetas y transferencias." />
     <Beneficio icono="🔄" titulo="Cambios fáciles" texto="Tienes 15 días para cambiar tu prenda." />
   </section>
 </Layout>
+
+<script>
+  const grid = document.getElementById("grid");
+  const filtro = document.getElementById("filtro");
+  const orden = document.getElementById("orden");
+  const cuenta = document.getElementById("cuenta");
+  const original = Array.from(grid.children);
+  function aplicar() {
+    let items = original.filter(el => !filtro.value || el.dataset.categoria === filtro.value);
+    if (orden.value) items = [...items].sort((a, b) => (a.dataset.precio - b.dataset.precio) * (orden.value === "asc" ? 1 : -1));
+    original.forEach(el => el.style.display = "none");
+    items.forEach(el => { el.style.display = ""; grid.appendChild(el); });
+    cuenta.textContent = items.length;
+  }
+  filtro.addEventListener("change", aplicar);
+  orden.addEventListener("change", aplicar);
+</script>
+
 <style>
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.5rem; margin-bottom:2.5rem; }
-  h2 { color:#1f2a44; }
+  .hero { text-align:center; padding:1.5rem 0 2rem; }
+  .hero h1 { font-size:2.2rem; margin:0 0 1rem; }
+  .hero h2 { font-size:2rem; margin:0 0 1.5rem; color:#333; }
+  .hero p { margin:0; }
+  .barra { display:flex; gap:2.5rem; align-items:center; border-top:1px solid #eee; border-bottom:1px solid #eee; padding:1rem 0; margin-bottom:2rem; font-size:.8rem; color:#555; flex-wrap:wrap; }
+  .barra select { margin-left:.6rem; font-size:1rem; border:none; background:none; color:#000; }
+  .contador { margin-left:auto; font-style:italic; }
+  .contador em { font-style:italic; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2rem 1.5rem; margin-bottom:3rem; }
+  .titulo-sec { text-align:center; color:#333; }
+  .beneficios { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.5rem; }
+  @media (max-width:900px){ .grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:480px){ .hero h2{font-size:1.4rem;} }
 </style>
